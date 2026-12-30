@@ -43,10 +43,12 @@ export function LoginForm({ redirectTo = "/" }: { redirectTo?: string }) {
 
     setSubmitting(true);
     try {
+      // Omit callbackURL so Better Auth does not trigger a full-page redirect
+      // that would unmount the toast before it is visible. We navigate with the
+      // Next.js router below so the ToastProvider stays mounted.
       const result = await signIn.email({
         email: form.email.trim(),
         password: form.password,
-        callbackURL: redirectTo,
       });
       if (result?.error) {
         error("Login failed", result.error.message || "Invalid email or password.");
