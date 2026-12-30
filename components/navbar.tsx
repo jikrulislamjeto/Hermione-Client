@@ -117,7 +117,20 @@ export function Navbar() {
           <ThemeToggle />
 
           {isPending ? (
-            <div className="size-9 animate-pulse rounded-full bg-muted" aria-hidden="true" />
+            <>
+              <div
+                className="size-9 animate-pulse rounded-full bg-muted sm:hidden"
+                aria-hidden="true"
+              />
+              <div
+                className="hidden h-8 w-16 animate-pulse rounded-lg bg-muted sm:block"
+                aria-hidden="true"
+              />
+              <div
+                className="hidden h-8 w-20 animate-pulse rounded-lg bg-muted sm:block"
+                aria-hidden="true"
+              />
+            </>
           ) : user ? (
             <div className="relative" ref={dropdownRef}>
               <div className="group relative">
@@ -178,12 +191,22 @@ export function Navbar() {
               ) : null}
             </div>
           ) : (
-            <Link
-              href="/login"
-              className={cn(buttonVariants({ variant: "default", size: "sm" }), "px-4")}
-            >
-              Login
-            </Link>
+            <div className="hidden items-center gap-2 sm:flex">
+              <Link
+                href="/login"
+                onClick={closeMenus}
+                className={cn(buttonVariants({ variant: "default", size: "sm" }), "px-4")}
+              >
+                Login
+              </Link>
+              <Link
+                href="/register"
+                onClick={closeMenus}
+                className={cn(buttonVariants({ variant: "outline", size: "sm" }), "px-4")}
+              >
+                Register
+              </Link>
+            </div>
           )}
 
           <button
@@ -239,12 +262,28 @@ export function Navbar() {
                 </button>
               </>
             ) : (
-              <Link
-                href="/login"
-                className="mt-1 rounded-lg bg-primary px-3 py-2 text-center text-sm font-medium text-primary-foreground"
-              >
-                Login
-              </Link>
+              <div className="mt-2 grid grid-cols-2 gap-2">
+                <Link
+                  href="/login"
+                  onClick={closeMenus}
+                  className={cn(
+                    buttonVariants({ variant: "default", size: "default" }),
+                    "h-10 w-full"
+                  )}
+                >
+                  Login
+                </Link>
+                <Link
+                  href="/register"
+                  onClick={closeMenus}
+                  className={cn(
+                    buttonVariants({ variant: "outline", size: "default" }),
+                    "h-10 w-full"
+                  )}
+                >
+                  Register
+                </Link>
+              </div>
             )}
           </div>
         </div>
