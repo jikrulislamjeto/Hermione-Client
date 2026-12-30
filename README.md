@@ -4,8 +4,8 @@
 
 Kindora is a community-driven social development events platform. This repository is the **Next.js client**: it provides the public marketing and discovery experience, Better Auth authentication (email/password + Google OAuth), and the protected organizer/volunteer dashboards. It talks to a separate Express API (`Hermione-server`) using short-lived JWTs issued by Better Auth.
 
-- **Live URL:** `<!-- Add your deployed client URL here after deployment, e.g. https://kindora-client.vercel.app -->`
-- **API server repository:** `E:\PH_14_Projects\Hermione-server` (see its README for the API contract)
+- **Live URL:** https://hermione-client-chi.vercel.app/
+- **API server repository:** https://github.com/jikrulislamjeto/Hermione-Server
 
 ---
 
