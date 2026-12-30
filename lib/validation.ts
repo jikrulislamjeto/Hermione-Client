@@ -11,6 +11,18 @@ export function isValidHttpUrl(value: string) {
   }
 }
 
+export function isValidLocalEventImagePath(value: string) {
+  const path = value.trim();
+  if (!path.startsWith("/events/") || path.length <= "/events/".length) return false;
+  if (path.includes("..") || path.includes("\\") || path.includes("//")) return false;
+  if (/[?#]/.test(path)) return false;
+  return /^\/events\/[A-Za-z0-9._~/-]+$/.test(path) && !path.endsWith("/");
+}
+
+export function isValidThumbnail(value: string) {
+  return isValidHttpUrl(value) || isValidLocalEventImagePath(value);
+}
+
 export type FieldErrors = Record<string, string>;
 
 export function validatePassword(password: string) {
@@ -53,9 +65,10 @@ export function validateEventForm(input: EventInput): FieldErrors {
   if (input.description.trim().length < 10)
     errors.description = "Description must be at least 10 characters.";
   if (!input.eventType) errors.eventType = "Please select an event type.";
-  if (!input.thumbnail.trim()) errors.thumbnail = "Thumbnail image URL is required.";
-  else if (!isValidHttpUrl(input.thumbnail))
-    errors.thumbnail = "Thumbnail must be a valid http(s) image URL.";
+  if (!input.thumbnail.trim()) errors.thumbnail = "Thumbnail image URL or path is required.";
+  else if (!isValidThumbnail(input.thumbnail))
+    errors.thumbnail =
+      "Thumbnail must be a valid http(s) URL or a local /events/ image path.";
   if (input.location.trim().length < 2) errors.location = "Location is required.";
   if (!input.eventDate) {
     errors.eventDate = "Event date is required.";

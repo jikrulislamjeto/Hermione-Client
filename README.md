@@ -19,7 +19,7 @@ Kindora is a community-driven social development events platform. This repositor
 - **Profile management** — `/profile` lets users update their display name and profile photo URL via `PATCH /api/users/me`; changes propagate to event creator/participant displays and the navbar avatar refreshes immediately.
 - **Route protection** — optimistic cookie check in Next.js 16 `proxy.ts` plus a real session guard (`ProtectedRoute`) that waits for the session to resolve before redirecting, preventing wrong redirects on refresh.
 - **Thoughtful UI/UX** — responsive navbar with hover tooltip on the avatar, profile dropdown, light/dark theme toggle persisted by `next-themes`, toast notifications, loading skeletons, empty/error states with retry, custom 404, error boundary, and an accessible confirmation dialog.
-- **Validation everywhere** — shared client validators for registration (password: ≥1 uppercase, ≥1 lowercase, ≥6 characters), login, event forms (future date, URL, length limits), and profile forms, mirrored by server-side validation.
+- **Validation everywhere** - shared client validators for registration (password: ≥1 uppercase, ≥1 lowercase, ≥6 characters), login, event forms (future date, image URL or local `/events/` path, length limits), and profile forms, mirrored by server-side validation.
 
 ---
 
@@ -199,5 +199,5 @@ All three commands pass on the current codebase. End-to-end API verification (au
 
 - **Google OAuth** requires real `GOOGLE_CLIENT_ID` / `GOOGLE_CLIENT_SECRET` credentials. Without them, the Google buttons remain visible and show a clear "Google OAuth is not configured" toast instead of redirecting.
 - The **newsletter form** is a static UI (validates email and shows a success toast); it is not connected to a mailing provider because the assignment scope is UI only for that section.
-- Event images are entered as URLs; remote images are rendered with plain `<img>` plus an `ImageOff` fallback. No upload storage is included.
+- Event thumbnails accept valid `http(s)` image URLs or safe local paths under `/events/` served from `public/events/`; images are rendered with plain `<img>` plus an `ImageOff` fallback. No upload storage is included.
 - The live deployment URL placeholder above must be replaced after the user deploys the project.

@@ -167,18 +167,24 @@ export function EventForm({
 
       <div>
         <label htmlFor="event-thumbnail" className="label-base">
-          Thumbnail image URL
+          Thumbnail image URL or path
         </label>
         <input
           id="event-thumbnail"
-          type="url"
+          type="text"
           value={form.thumbnail}
           onChange={(event) => updateField("thumbnail", event.target.value)}
-          placeholder="https://images.example.com/event.jpg"
+          placeholder="https://images.example.com/event.jpg or /events/event.png"
           className="input-base"
           aria-invalid={Boolean(errors.thumbnail)}
         />
-        {errors.thumbnail ? <p className="field-error">{errors.thumbnail}</p> : null}
+        {errors.thumbnail ? (
+          <p className="field-error">{errors.thumbnail}</p>
+        ) : (
+          <p className="mt-1.5 text-xs text-muted-foreground">
+            Use an http(s) image URL or a local path like /events/event.png.
+          </p>
+        )}
       </div>
 
       <div className="flex flex-col-reverse gap-3 pt-2 sm:flex-row sm:justify-end">
